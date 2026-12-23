@@ -1,0 +1,90 @@
+
+<% <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Books</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+
+<body>
+    <header>
+        <h1>My Reading Journal 📚</h1>
+        <p>A little space to remember every book I've read.</p>
+    </header>
+
+    <main>
+        <section class="books-section">
+
+            <h2>My Library</h2>
+            <form action="/" method="GET">
+
+                <label for="sort">Sort books by:</label>
+
+                <select name="sort" id="sort" onchange="this.form.submit()">
+
+                    <option value="rating" <%= sort === "rating" ? "selected" : "" %>>
+                        Highest Rating
+                    </option>
+
+                    <option value="date" <%= sort === "date" ? "selected" : "" %>>
+                        Newest First
+                    </option>
+
+                    <option value="title" <%= sort === "title" ? "selected" : "" %>>
+                        Title (A-Z)
+                    </option>
+
+                </select>
+
+            </form>
+
+            <!-- Button to open Add Book page -->
+            <a href="/add">
+                <button type="button">+ Add Book</button>
+            </a>
+
+            <div class="books-container">
+
+                <% if (books && books.length > 0) { %>
+
+                    <% books.forEach(function(book) { %>
+
+                        <div class="book-card">
+
+                            <img src="<%= book.cover_url %>" alt="Book cover">
+
+                            <div class="book-details">
+                                <h3><%= book.title %></h3>
+                                <p>By <%= book.author %></p>
+                                <p>Rating: <%= book.rating %>/10</p>
+                                <p><%= book.review %></p>
+                                <p>Read on: <%= book.date_read %></p>
+                            </div>
+                            <form action="/delete" method="POST">
+                                <input type="hidden" name="id" value="<%= book.id %>">
+                                <button type="submit">Delete</button>
+                            </form>
+                            <a href="/edit/<%= book.id %>">
+                                <button type="button">Edit</button>
+                            </a>
+
+                        </div>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <p class="empty-message">
+                        Your reading journal is empty. Add your first book!
+                    </p>
+
+                <% } %>
+
+            </div>
+        </section>
+    </main>
+</body>
+</html>  
+

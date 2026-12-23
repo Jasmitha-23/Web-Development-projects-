@@ -1,0 +1,688 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #f8f5ef;
+    color: #3e3028;
+    padding: 30px 8%;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #e9dfd2;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+    color: #77665a;
+}
+
+/* Books section */
+.books-section h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Books container */
+.books-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+/* Individual book card */
+.book-card {
+    background-color: #fffdf9;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.book-details h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.book-details p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+    color: #77665a;
+}
+
+/* Empty library message */
+.empty-message {
+    color: #77665a;
+    font-size: 17px;
+    padding: 30px;
+    background-color: #fffdf9;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+} 
+/* new part */
+
+/* =================================
+   3D BOOK CAROUSEL
+================================= */
+
+.featured-section {
+    margin-bottom: 75px;
+    text-align: center;
+}
+
+.featured-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #193d32;
+    margin-bottom: 10px;
+}
+
+.featured-subtitle {
+    color: #68776d;
+    margin-bottom: 25px;
+}
+
+/* Carousel background */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #344c40, #14271f);
+    border-radius: 22px;
+    overflow: hidden;
+    perspective: 1200px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Carousel track */
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Individual book cards */
+
+.carousel-card {
+    position: absolute;
+    width: 230px;
+    height: 340px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    transition: transform 0.65s ease, opacity 0.65s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Book cover */
+
+.carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Selected centre book */
+
+.carousel-card.active {
+    transform: translate(-50%, -50%) translateZ(100px) scale(1.05);
+    opacity: 1;
+    visibility: visible;
+    z-index: 5;
+}
+
+/* Left book */
+
+.carousel-card.left {
+    transform: translate(-125%, -50%) rotateY(25deg) scale(0.82);
+    opacity: 0.8;
+    visibility: visible;
+    z-index: 3;
+}
+
+/* Right book */
+
+.carousel-card.right {
+    transform: translate(25%, -50%) rotateY(-25deg) scale(0.82);
+    opacity: 0.8;
+    visibility: visible;
+    z-index: 3;
+}
+
+/* Other books */
+
+.carousel-card.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Book information overlay */
+
+.carousel-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 15px 18px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+}
+
+.carousel-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.carousel-info p {
+    font-size: 13px;
+    color: #eeeeee;
+    margin-top: 4px;
+}
+
+/* No cover placeholder */
+
+.no-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: #e9e5d9;
+    color: #315c49;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Previous and next buttons */
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.carousel-btn:hover {
+    background: #ffffff;
+    color: #193d32;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#prevBtn {
+    left: 20px;
+}
+
+#nextBtn {
+    right: 20px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .carousel {
+        height: 390px;
+    }
+
+    .carousel-card {
+        width: 175px;
+        height: 270px;
+    }
+
+    .carousel-card.left {
+        transform: translate(-115%, -50%) rotateY(20deg) scale(0.7);
+    }
+
+    .carousel-card.right {
+        transform: translate(15%, -50%) rotateY(-20deg) scale(0.7);
+    }
+
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    #prevBtn {
+        left: 8px;
+    }
+
+    #nextBtn {
+        right: 8px;
+    }
+}
+/* new again */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* GLOBAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f3ed;
+    color: #30251f;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 65px 20px 55px;
+    background: #30251f;
+    color: #fff8ed;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #d7c5ae;
+    font-size: 1rem;
+}
+
+/* MAIN CONTENT */
+main {
+    width: 90%;
+    max-width: 1250px;
+    margin: 50px auto;
+}
+
+/* SECTION HEADINGS */
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #402c24;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: #402c24;
+}
+
+/* FEATURED SECTION */
+.featured-section {
+    text-align: center;
+    padding: 45px 20px 60px;
+    background: #eee5d9;
+    border-radius: 22px;
+    margin-bottom: 65px;
+}
+
+.featured-subtitle {
+    color: #877467;
+    margin-bottom: 30px;
+}
+
+/* CAROUSEL */
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    min-height: 390px;
+    overflow: hidden;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: 370px;
+    perspective: 1000px;
+}
+
+.carousel-card {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 230px;
+    min-height: 330px;
+    padding: 14px;
+    background: #fffaf3;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(48, 37, 31, 0.15);
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.carousel-card.active {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    z-index: 3;
+}
+
+.carousel-card.left {
+    opacity: 0.65;
+    transform: translateX(-135%) scale(0.8) rotateY(12deg);
+    z-index: 2;
+}
+
+.carousel-card.right {
+    opacity: 0.65;
+    transform: translateX(35%) scale(0.8) rotateY(-12deg);
+    z-index: 2;
+}
+
+.carousel-card.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-info {
+    padding: 10px 4px;
+}
+
+.carousel-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+}
+
+.carousel-info p {
+    color: #887467;
+    font-size: 0.85rem;
+}
+
+.no-cover {
+    height: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7d8c5;
+    color: #765d4d;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* CAROUSEL ARROWS */
+.carousel-btn {
+    border: none;
+    background: #6e3934;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel-btn:hover {
+    background: #422622;
+    transform: scale(1.08);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* MY LIBRARY */
+.books-section {
+    padding: 20px 5px;
+}
+
+.books-section h2 {
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+button {
+    font-family: 'DM Sans', sans-serif;
+    background: #713d38;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #492923;
+    transform: translateY(-2px);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* SORTING */
+.books-section form {
+    margin: 22px 0;
+}
+
+label {
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+select,
+input,
+textarea {
+    font-family: 'DM Sans', sans-serif;
+    padding: 11px 14px;
+    border: 1px solid #d7c8b8;
+    border-radius: 8px;
+    background: #fffaf5;
+    color: #30251f;
+    outline: none;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    border-color: #8c5148;
+}
+
+/* BOOK GRID */
+.books-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    margin-top: 30px;
+}
+
+/* BOOK CARDS */
+.book-card {
+    background: #fffaf5;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(48, 37, 31, 0.07);
+    border: 1px solid #eee4d8;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(48, 37, 31, 0.13);
+}
+
+.book-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.book-details h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.book-details p {
+    font-size: 0.9rem;
+    color: #77675c;
+    margin-bottom: 7px;
+}
+
+.book-card form {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.book-card button {
+    margin: 5px 5px 0 0;
+}
+
+.empty-message {
+    color: #887467;
+    text-align: center;
+    padding: 30px;
+}
+
+/* ADD AND EDIT FORMS */
+body > main form:not(.book-card form) input,
+body > main form:not(.book-card form) textarea {
+    max-width: 100%;
+}
+
+body > main form input,
+body > main form textarea {
+    margin: 8px 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        font-size: 2.1rem;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .carousel {
+        gap: 8px;
+    }
+
+    .carousel-track {
+        height: 340px;
+    }
+
+    .carousel-card {
+        width: 190px;
+        min-height: 300px;
+    }
+
+    .carousel-card img,
+    .no-cover {
+        height: 210px;
+    }
+
+    .carousel-card.left {
+        transform: translateX(-115%) scale(0.7);
+    }
+
+    .carousel-card.right {
+        transform: translateX(15%) scale(0.7);
+    }
+
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+

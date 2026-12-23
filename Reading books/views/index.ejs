@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reading Journal</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Reading Journal 📚</h1>
+        <p>A little space to remember every book I've read.</p>
+    </header>
+
+    <main>
+
+        <!-- 3D BOOK CAROUSEL -->
+        <section class="featured-section">
+
+            <h2>Featured Reads</h2>
+            <p class="featured-subtitle">
+                Explore your reading journey.
+            </p>
+
+            <% if (books && books.length > 0) { %>
+
+                <div class="carousel">
+
+                    <button type="button" id="prevBtn" class="carousel-btn">
+                        &#10094;
+                    </button>
+
+                    <div class="carousel-track">
+
+                        <% books.forEach(function(book) { %>
+
+                            <div class="carousel-card">
+
+                                <% if (book.cover_url) { %>
+                                    <img src="<%= book.cover_url %>"
+                                         alt="Cover of <%= book.title %>">
+                                <% } else { %>
+                                    <div class="no-cover">
+                                        No Cover Available
+                                    </div>
+                                <% } %>
+
+                                <div class="carousel-info">
+                                    <h3><%= book.title %></h3>
+                                    <p><%= book.author %></p>
+                                    <p>⭐ <%= book.rating || "Not rated" %>/10</p>
+                                </div>
+
+                            </div>
+
+                        <% }); %>
+
+                    </div>
+
+                    <button type="button" id="nextBtn" class="carousel-btn">
+                        &#10095;
+                    </button>
+
+                </div>
+
+            <% } else { %>
+
+                <p class="empty-message">
+                    Add books to see your 3D carousel!
+                </p>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- MY LIBRARY -->
+        <section class="books-section">
+
+            <h2>My Library</h2>
+
+            <a href="/add">
+                <button type="button">+ Add Book</button>
+            </a>
+
+            <!-- SORTING -->
+            <form action="/" method="GET">
+
+                <label for="sort">Sort books by:</label>
+
+                <select name="sort" id="sort"
+                        onchange="this.form.submit()">
+
+                    <option value="rating"
+                        <%= sort === "rating" ? "selected" : "" %>>
+                        Highest Rating
+                    </option>
+
+                    <option value="date"
+                        <%= sort === "date" ? "selected" : "" %>>
+                        Newest First
+                    </option>
+
+                    <option value="title"
+                        <%= sort === "title" ? "selected" : "" %>>
+                        Title (A-Z)
+                    </option>
+
+                </select>
+
+            </form>
+
+
+            <!-- BOOK CARDS -->
+            <div class="books-container">
+
+                <% if (books && books.length > 0) { %>
+
+                    <% books.forEach(function(book) { %>
+
+                        <div class="book-card">
+
+                            <% if (book.cover_url) { %>
+                                <img src="<%= book.cover_url %>"
+                                     alt="Cover of <%= book.title %>">
+                            <% } else { %>
+                                <div class="no-cover">
+                                    No Cover Available
+                                </div>
+                            <% } %>
+
+                            <div class="book-details">
+
+                                <h3><%= book.title %></h3>
+                                <p>By <%= book.author %></p>
+                                <p>Rating: <%= book.rating || "Not rated" %>/10</p>
+                                <p><%= book.review %></p>
+                                <p>Read on: <%= book.date_read %></p>
+
+                            </div>
+
+                            <!-- DELETE BUTTON -->
+                            <form action="/delete" method="POST">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="<%= book.id %>">
+
+                                <button type="submit">Delete</button>
+
+                            </form>
+
+                            <!-- EDIT BUTTON -->
+                            <a href="/edit/<%= book.id %>">
+                                <button type="button">Edit</button>
+                            </a>
+
+                        </div>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <p class="empty-message">
+                        Your reading journal is empty.
+                        Add your first book!
+                    </p>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 3D CAROUSEL JAVASCRIPT -->
+    <script>
+
+        const cards = document.querySelectorAll(".carousel-card");
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        let currentIndex = 0;
+
+        function updateCarousel() {
+
+            const totalBooks = cards.length;
+
+            if (totalBooks === 0) {
+                return;
+            }
+
+            cards.forEach((card, index) => {
+
+                card.classList.remove("active", "left", "right", "hidden");
+
+                let position = (index - currentIndex + totalBooks) % totalBooks;
+
+                if (position === 0) {
+                    card.classList.add("active");
+                }
+                else if (position === totalBooks - 1) {
+                    card.classList.add("left");
+                }
+                else if (position === 1) {
+                    card.classList.add("right");
+                }
+                else {
+                    card.classList.add("hidden");
+                }
+
+            });
+
+            prevBtn.disabled = totalBooks <= 1;
+            nextBtn.disabled = totalBooks <= 1;
+        }
+
+        if (cards.length > 0) {
+
+            prevBtn.addEventListener("click", () => {
+
+                currentIndex--;
+
+                if (currentIndex < 0) {
+                    currentIndex = cards.length - 1;
+                }
+
+                updateCarousel();
+
+            });
+
+            nextBtn.addEventListener("click", () => {
+
+                currentIndex++;
+
+                if (currentIndex >= cards.length) {
+                    currentIndex = 0;
+                }
+
+                updateCarousel();
+
+            });
+
+            updateCarousel();
+        }
+
+    </script>
+
+</body>
+</html>
